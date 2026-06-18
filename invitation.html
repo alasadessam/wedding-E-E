@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة الزفاف | عصام & ابتسام</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #0a0a0a;
+            color: #e8d5b7;
+            overflow-x: hidden;
+        }
+
+        /* شريط التنقل */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10,10,10,0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,215,0,0.1);
+            transform: translateY(-100%);
+            animation: slideDown 1s ease-out 0.5s forwards;
+        }
+
+        @keyframes slideDown {
+            to { transform: translateY(0); }
+        }
+
+        .logo {
+            font-family: 'Amiri', serif;
+            font-size: 24px;
+            color: #ffd700;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #c9b896;
+            text-decoration: none;
+            font-size: 16px;
+            position: relative;
+            transition: color 0.3s;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0;
+            width: 0; height: 2px;
+            background: #ffd700;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* القسم البطولي */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, #1a0a2e, #16213e, #0f3460);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(255,215,0,0.1)"/></svg>');
+            background-size: 50px 50px;
+            animation: bgMove 20s linear infinite;
+        }
+
+        @keyframes bgMove {
+            from { background-position: 0 0; }
+            to { background-position: 50px 50px; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 28px;
+            color: #ffd700;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1s forwards;
+        }
+
+        .invitation-text {
+            font-size: 22px;
+            line-height: 2;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1.5s forwards;
+        }
+
+        .names-display {
+            margin: 50px 0;
+            position: relative;
+        }
+
+        .name-main {
+            font-family: 'Amiri', serif;
+            font-size: 80px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffd700, #ffec8b, #ffd700, #ffaa00);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 4s ease infinite, fadeInUp 1s ease-out 2s forwards;
+            opacity: 0;
+            filter: drop-shadow(0 0 50px rgba(255,215,0,0.3));
+            line-height: 1.2;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .ampersand-main {
+            font-size: 50px;
+            color: #e8d5b7;
+            margin: 10px 0;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 2.3s forwards;
+        }
+
+        .date-hero {
+            margin-top: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 2.6s forwards;
+        }
+
+        .date-hero .day {
+            font-size: 24px;
+            color: #c9b896;
+            letter-spacing: 5px;
+        }
+
+        .date-hero .date-num {
+            font-family: 'Amiri', serif;
+            font-size: 48px;
+            color: #ffd700;
+            margin: 10px 0;
+            text-shadow: 0 0 30px rgba(255,215,0,0.4);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            opacity: 0;
+            animation: bounce 2s infinite 3s, fadeIn 1s ease-out 3s forwards;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(15px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* العداد التنازلي */
+        .countdown-section {
+            padding: 80px 20px;
+            text-align: center;
+            background: linear-gradient(180deg, #0a0a0a, #1a0a2e);
+        }
+
+        .section-title {
+            font-family: 'Amiri', serif;
+            font-size: 36px;
+            color: #ffd700;
+            margin-bottom: 50px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-box {
+            background: rgba(255,215,0,0.05);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            min-width: 120px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .countdown-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255,215,0,0.1);
+        }
+
+        .countdown-number {
+            font-size: 48px;
+            font-weight: 900;
+            color: #ffd700;
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 16px;
+            color: #a09070;
+            margin-top: 10px;
+        }
+
+        /* بطاقات المعلومات */
+        .info-section {
+            padding: 100px 20px;
+            background: #0a0a0a;
+        }
+
+        .info-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,215,0,0.1);
+            border-radius: 25px;
+            padding: 50px 30px;
+            text-align: center;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+            transform: scaleX(0);
+            transition: transform 0.5s;
+        }
+
+        .info-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255,215,0,0.3);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        .info-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            font-family: 'Amiri', serif;
+            font-size: 28px;
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #a09070;
+        }
+
+        .info-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: transparent;
+            border: 1px solid #ffd700;
+            color: #ffd700;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s;
+        }
+
+        .info-btn:hover {
+            background: #ffd700;
+            color: #1a0a2e;
+        }
+
+        /* التذييل */
+        .footer {
+            padding: 60px 20px;
+            text-align: center;
+            background: linear-gradient(180deg, #0a0a0a, #1a0a2e);
+            border-top: 1px solid rgba(255,215,0,0.1);
+        }
+
+        .footer-names {
+            font-family: 'Amiri', serif;
+            font-size: 36px;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        .footer-text {
+            font-size: 18px;
+            color: #a09070;
+        }
+
+        /* القائمة المتنقلة */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #ffd700;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0; right: 0;
+                background: rgba(10,10,10,0.95);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .name-main { font-size: 48px; }
+            .countdown-box { min-width: 80px; padding: 20px; }
+            .countdown-number { font-size: 32px; }
+            .section-title { font-size: 28px; }
+        }
+
+        /* تأثير الظهور عند التمرير */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="logo">ع & ا</div>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="invitation.html">الدعوة</a></li>
+            <li><a href="story.html">قصتنا</a></li>
+            <li><a href="details.html">التفاصيل</a></li>
+            <li><a href="rsvp.html">تأكيد الحضور</a></li>
+        </ul>
+    </nav>
+
+    <!-- القسم البطولي -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="bismillah">بسم الله الرحمن الرحيم</div>
+            <div class="invitation-text">
+                يتشرفنا ويسعدنا دعوتكم لحضور<br>
+                حفل زفافنا
+            </div>
+            <div class="names-display">
+                <div class="name-main">عصام</div>
+                <div class="ampersand-main">&</div>
+                <div class="name-main">ابتسام</div>
+            </div>
+            <div class="date-hero">
+                <div class="day">يوم الجمعة</div>
+                <div class="date-num">26 يونيو 2026</div>
+                <div style="font-size: 18px; color: #a09070; margin-top: 10px;">11 ذو الحجة 1447 هـ</div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffd700" stroke-width="2">
+                <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- العداد التنازلي -->
+    <section class="countdown-section">
+        <h2 class="section-title reveal">العد التنازلي لليوم المنتظر</h2>
+        <div class="countdown reveal">
+            <div class="countdown-box">
+                <span class="countdown-number" id="days">00</span>
+                <span class="countdown-label">يوم</span>
+            </div>
+            <div class="countdown-box">
+                <span class="countdown-number" id="hours">00</span>
+                <span class="countdown-label">ساعة</span>
+            </div>
+            <div class="countdown-box">
+                <span class="countdown-number" id="minutes">00</span>
+                <span class="countdown-label">دقيقة</span>
+            </div>
+            <div class="countdown-box">
+                <span class="countdown-number" id="seconds">00</span>
+                <span class="countdown-label">ثانية</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- معلومات -->
+    <section class="info-section">
+        <div class="info-grid">
+            <div class="info-card reveal">
+                <div class="info-icon">📍</div>
+                <h3>موقع الحفل</h3>
+                <p>قاعة الفيصلية للاحتفالات<br>حي الورود، الرياض</p>
+                <a href="details.html#location" class="info-btn">عرض الخريطة</a>
+            </div>
+            <div class="info-card reveal">
+                <div class="info-icon">🕐</div>
+                <h3>موعد الحفل</h3>
+                <p>يوم الجمعة<br>26 يونيو 2026<br>الساعة 8:00 مساءً</p>
+                <a href="details.html#schedule" class="info-btn">جدول الفعاليات</a>
+            </div>
+            <div class="info-card reveal">
+                <div class="info-icon">💝</div>
+                <h3>تأكيد الحضور</h3>
+                <p>نود معرفة عدد الضيوف<br>لتجهيز الاستقبال</p>
+                <a href="rsvp.html" class="info-btn">أكد حضورك</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="footer-names">عصام & ابتسام</div>
+        <div class="footer-text">نشكركم على مشاركتنا فرحتنا</div>
+    </footer>
+
+    <script>
+        // العداد التنازلي
+        function updateCountdown() {
+            const weddingDate = new Date('2026-06-26T20:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance > 0) {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            }
+        }
+
+        // القائمة المتنقلة
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // تأثير الظهور عند التمرير
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>

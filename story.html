@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قصتنا | عصام & ابتسام</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #0a0a0a;
+            color: #e8d5b7;
+            overflow-x: hidden;
+        }
+
+        /* شريط التنقل */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10,10,10,0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,215,0,0.1);
+        }
+
+        .logo {
+            font-family: 'Amiri', serif;
+            font-size: 24px;
+            color: #ffd700;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #c9b896;
+            text-decoration: none;
+            font-size: 16px;
+            position: relative;
+            transition: color 0.3s;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0;
+            width: 0; height: 2px;
+            background: #ffd700;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* الهيدر */
+        .page-header {
+            padding: 150px 20px 80px;
+            text-align: center;
+            background: linear-gradient(135deg, #1a0a2e, #16213e);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '❦';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 300px;
+            color: rgba(255,215,0,0.03);
+        }
+
+        .page-title {
+            font-family: 'Amiri', serif;
+            font-size: 48px;
+            color: #ffd700;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-subtitle {
+            font-size: 20px;
+            color: #a09070;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* الخط الزمني */
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 50%;
+            width: 2px;
+            background: linear-gradient(180deg, transparent, #ffd700, transparent);
+            transform: translateX(50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding: 40px 0;
+            position: relative;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            transform: translateX(-50px);
+        }
+
+        .timeline-item:nth-child(even).visible {
+            transform: translateX(0);
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,215,0,0.1);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: #ffd700;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255,215,0,0.5);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            left: -60px;
+            transform: translateY(-50%);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::after {
+            right: -60px;
+            transform: translateY(-50%);
+        }
+
+        .timeline-date {
+            font-family: 'Amiri', serif;
+            font-size: 24px;
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .timeline-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #a09070;
+        }
+
+        .timeline-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        /* قسم الاقتباس */
+        .quote-section {
+            padding: 100px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #1a0a2e, #0f3460);
+            position: relative;
+        }
+
+        .quote-mark {
+            font-size: 120px;
+            color: rgba(255,215,0,0.1);
+            line-height: 0.5;
+        }
+
+        .quote-text {
+            font-family: 'Amiri', serif;
+            font-size: 32px;
+            color: #e8d5b7;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .quote-author {
+            font-size: 20px;
+            color: #ffd700;
+            margin-top: 30px;
+        }
+
+        /* التذييل */
+        .footer {
+            padding: 60px 20px;
+            text-align: center;
+            background: #0a0a0a;
+            border-top: 1px solid rgba(255,215,0,0.1);
+        }
+
+        .footer-names {
+            font-family: 'Amiri', serif;
+            font-size: 36px;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #ffd700;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0; right: 0;
+                background: rgba(10,10,10,0.95);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .timeline::before {
+                right: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-end;
+                padding-right: 50px;
+                transform: translateX(30px);
+            }
+
+            .timeline-item.visible,
+            .timeline-item:nth-child(even).visible {
+                transform: translateX(0);
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                right: -45px;
+                left: auto;
+            }
+
+            .page-title { font-size: 32px; }
+            .quote-text { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">ع & ا</div>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="invitation.html">الدعوة</a></li>
+            <li><a href="story.html">قصتنا</a></li>
+            <li><a href="details.html">التفاصيل</a></li>
+            <li><a href="rsvp.html">تأكيد الحضور</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <h1 class="page-title">قصة حبنا</h1>
+        <p class="page-subtitle">رحلة بدأت بابتسامة وستنتهي بفرح أبدي</p>
+    </header>
+
+    <section class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-icon">✨</div>
+                <div class="timeline-date">2019</div>
+                <div class="timeline-text">
+                    التقينا لأول مرة في حفل تخرج مشترك. كانت ابتسامة ابتسام هي أول شيء لفت انتباهي، ومن يومها عرفت أنها الشخص المناسب.
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-icon">💬</div>
+                <div class="timeline-date">2020</div>
+                <div class="timeline-text">
+                    بدأت رحلة التعارف والصداقة. ساعات طويلة من الحديث والضحك، اكتشفنا فيها تشابهنا في الأحلام والطموحات.
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-icon">❤️</div>
+                <div class="timeline-date">2022</div>
+                <div class="timeline-text">
+                    قررنا أن نخطو خطوة جديدة معاً. طلبت يدها من والدها، وكانت لحظة لا تُنسى مليئة بالدموع والفرح.
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-icon">💍</div>
+                <div class="timeline-date">2023</div>
+                <div class="timeline-text">
+                    خطوبتنا! يوم مليء بالحب والاحتفال مع العائلة والأصدقاء. بدأنا التخطيط لمستقبلنا معاً.
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-icon">🎊</div>
+                <div class="timeline-date">26 يونيو 2026</div>
+                <div class="timeline-text">
+                    اليوم الكبير! ننتظركم لمشاركتنا أجمل لحظات حياتنا. يوم نبدأ فيه رحلة جديدة كزوجين.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-section">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">
+            وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+        </p>
+        <div class="quote-author">سورة الروم - الآية 21</div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-names">عصام & ابتسام</div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // تأثير الظهور عند التمرير
+        function revealTimeline() {
+            const items = document.querySelectorAll('.timeline-item');
+            items.forEach(item => {
+                const rect = item.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    item.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealTimeline);
+        window.addEventListener('load', revealTimeline);
+    </script>
+</body>
+</html>

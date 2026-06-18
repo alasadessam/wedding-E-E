@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تأكيد الحضور | عصام & ابتسام</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #0a0a0a;
+            color: #e8d5b7;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10,10,10,0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,215,0,0.1);
+        }
+
+        .logo {
+            font-family: 'Amiri', serif;
+            font-size: 24px;
+            color: #ffd700;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #c9b896;
+            text-decoration: none;
+            font-size: 16px;
+            position: relative;
+            transition: color 0.3s;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0;
+            width: 0; height: 2px;
+            background: #ffd700;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .page-header {
+            padding: 150px 20px 60px;
+            text-align: center;
+            background: linear-gradient(135deg, #1a0a2e, #16213e);
+        }
+
+        .page-title {
+            font-family: 'Amiri', serif;
+            font-size: 48px;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        .page-subtitle {
+            font-size: 20px;
+            color: #a09070;
+        }
+
+        /* النموذج */
+        .form-section {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .rsvp-form {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,215,0,0.1);
+            border-radius: 30px;
+            padding: 60px;
+        }
+
+        .form-group {
+            margin-bottom: 35px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 18px;
+            color: #ffd700;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px 25px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 15px;
+            color: #e8d5b7;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 20px rgba(255,215,0,0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #555;
+        }
+
+        /* أزرار الاختيار */
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .radio-option input {
+            display: none;
+        }
+
+        .radio-option label {
+            display: block;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,215,0,0.2);
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 18px;
+        }
+
+        .radio-option input:checked + label {
+            background: rgba(255,215,0,0.1);
+            border-color: #ffd700;
+            color: #ffd700;
+        }
+
+        .radio-option label:hover {
+            border-color: #ffd700;
+        }
+
+        /* عداد الضيوف */
+        .guest-counter {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .counter-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #ffd700;
+            background: transparent;
+            color: #ffd700;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .counter-btn:hover {
+            background: #ffd700;
+            color: #1a0a2e;
+        }
+
+        .counter-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ffd700;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        /* زر الإرسال */
+        .submit-btn {
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            border: none;
+            border-radius: 15px;
+            color: #1a0a2e;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255,215,0,0.3);
+        }
+
+        /* رسالة النجاح */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 60px;
+        }
+
+        .success-message.active {
+            display: block;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .success-icon {
+            font-size: 100px;
+            margin-bottom: 30px;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .success-message h2 {
+            font-family: 'Amiri', serif;
+            font-size: 36px;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        .success-message p {
+            font-size: 20px;
+            color: #a09070;
+            line-height: 1.8;
+        }
+
+        /* معلومات التواصل */
+        .contact-section {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+            text-align: center;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,215,0,0.1);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .contact-card h3 {
+            font-family: 'Amiri', serif;
+            font-size: 28px;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+            font-size: 18px;
+        }
+
+        .contact-item a {
+            color: #e8d5b7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: #ffd700;
+        }
+
+        .footer {
+            padding: 60px 20px;
+            text-align: center;
+            background: #0a0a0a;
+            border-top: 1px solid rgba(255,215,0,0.1);
+        }
+
+        .footer-names {
+            font-family: 'Amiri', serif;
+            font-size: 36px;
+            color: #ffd700;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #ffd700;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0; right: 0;
+                background: rgba(10,10,10,0.95);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .rsvp-form { padding: 30px 20px; }
+            .page-title { font-size: 32px; }
+            .radio-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">ع & ا</div>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="invitation.html">الدعوة</a></li>
+            <li><a href="story.html">قصتنا</a></li>
+            <li><a href="details.html">التفاصيل</a></li>
+            <li><a href="rsvp.html">تأكيد الحضور</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <h1 class="page-title">تأكيد الحضور</h1>
+        <p class="page-subtitle">نود معرفة إن كنتم ستشاركوننا فرحتنا</p>
+    </header>
+
+    <section class="form-section">
+        <form class="rsvp-form" id="rsvpForm">
+            <div class="form-group">
+                <label>الاسم الكامل</label>
+                <input type="text" placeholder="اكتب اسمك الكامل" required>
+            </div>
+
+                       <div class="form-group">
+                <label>رقم الجوال</label>
+                <input type="tel" placeholder="05xxxxxxxx" required>
+            </div>
+
+            <div class="form-group">
+                <label>هل ستشاركنا الفرحة؟</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" name="attendance" id="yes" value="yes" checked>
+                        <label for="yes">✅ نعم، سأحضر</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="attendance" id="no" value="no">
+                        <label for="no">😔 للأسف لا أستطيع</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group" id="guestCountGroup">
+                <label>عدد الضيوف</label>
+                <div class="guest-counter">
+                    <button type="button" class="counter-btn" onclick="changeGuests(-1)">−</button>
+                    <span class="counter-value" id="guestCount">1</span>
+                    <button type="button" class="counter-btn" onclick="changeGuests(1)">+</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>ملاحظات (اختياري)</label>
+                <textarea rows="4" placeholder="أي ملاحظات خاصة..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                إرسال التأكيد ✨
+            </button>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            <div class="success-icon">🎉</div>
+            <h2>شكراً لتأكيد حضورك!</h2>
+            <p>
+                نتطلع لرؤيتك في يومنا المميز<br>
+                26 يونيو 2026
+            </p>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="contact-card">
+            <h3>للاستفسارات</h3>
+            <div class="contact-item">
+                📱 <a href="tel:+966501234567">050 123 4567</a> - عصام
+            </div>
+            <div class="contact-item">
+                📱 <a href="tel:+966509876543">050 987 6543</a> - ابتسام
+            </div>
+            <div class="contact-item">
+                📧 <a href="mailto:wedding@example.com">wedding@example.com</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-names">عصام & ابتسام</div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        let guestCount = 1;
+        function changeGuests(delta) {
+            guestCount = Math.max(1, Math.min(10, guestCount + delta));
+            document.getElementById('guestCount').textContent = guestCount;
+        }
+
+        document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.style.display = 'none';
+            document.getElementById('successMessage').classList.add('active');
+        });
+
+        // إخفاء عدد الضيوف إذا اختار "لا"
+        document.querySelectorAll('input[name="attendance"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const group = document.getElementById('guestCountGroup');
+                group.style.display = this.value === 'yes' ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>
